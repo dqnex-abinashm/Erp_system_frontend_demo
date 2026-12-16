@@ -1,8 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import logoImg from '../../assets/logo.png';
-import { useAuth } from '../../context/AuthContext';
-import { getDefaultRoute, hasModuleAccess } from '../../utils/rolePermissions';
 import { 
   LayoutDashboard,
   User,
@@ -12,8 +10,8 @@ import {
   Network,
   Monitor,
   Truck,
-  ClipboardList,
-  UserPlus,
+  // ClipboardList,
+  // UserPlus,
   ShieldCheck,
   FileText,
   PanelLeftClose,
@@ -31,8 +29,8 @@ const sidebarItems = [
   { name: 'Machine',         icon: Settings,        path: '/machine',         module: 'machine' },
   { name: 'Production',      icon: Monitor,         path: '/production',      module: 'production_any' },
   { name: 'Supply Chain',    icon: Truck,           path: '/supply-chain',    module: 'supply_chain' },
-  { name: 'Accounting',      icon: ClipboardList,   path: '/accounting',      module: 'accounting' },
-  { name: 'HRMS',            icon: UserPlus,        path: '/hrms',            module: 'hrms' },
+  // { name: 'Accounting',      icon: ClipboardList,   path: '/accounting',      module: 'accounting' },
+  // { name: 'HRMS',            icon: UserPlus,        path: '/hrms',            module: 'hrms' },
   { name: 'User Management', icon: ShieldCheck,     path: '/user-management', module: 'user_management' },
   { name: 'Report',          icon: FileText,        path: '/report',          module: 'report' },
 ];
@@ -81,13 +79,9 @@ const CroppedLogo = ({ region, height }) => {
 
 const Sidebar = () => {
   const [collapsed, setCollapsed] = useState(false);
-  const { user } = useAuth();
 
-  const visibleItems = useMemo(
-    () => sidebarItems.filter((item) => hasModuleAccess(user, item.module)),
-    [user]
-  );
-  const homePath = getDefaultRoute(user) || '/';
+  const visibleItems = sidebarItems;
+  const homePath = '/';
 
   return (
     <aside

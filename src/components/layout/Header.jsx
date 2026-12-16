@@ -1,13 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Calendar, CalendarDays, HelpCircle, Bell, LogOut, ChevronDown, Shield } from 'lucide-react';
+import { Search, Calendar, CalendarDays, HelpCircle, Bell, ChevronDown, Shield } from 'lucide-react';
 import { formatDate, formatTime } from '../../utils/helpers';
-import { useAuth } from '../../context/AuthContext';
-import { hasModuleAccess } from '../../utils/rolePermissions';
 
 const Header = ({ searchQuery, setSearchQuery }) => {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
   const [currentTime, setCurrentTime] = useState(new Date());
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef(null);
@@ -22,13 +19,8 @@ const Header = ({ searchQuery, setSearchQuery }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login', { replace: true });
-  };
-
-  const displayName = user?.name || 'Administrator';
-  const displayEmail = user?.email || 'admin@gmail.com';
+  const displayName = 'Demo User';
+  const displayEmail = 'demo@example.com';
   const displayInitials = displayName
     .split(' ')
     .map((n) => n[0])
@@ -57,7 +49,7 @@ const Header = ({ searchQuery, setSearchQuery }) => {
     >
       {/* Left Side (Search) */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '32px', flex: 1 }}>
-        
+
         {/* Search Bar */}
         <div style={{ position: 'relative', width: '260px' }}>
           <Search
@@ -131,7 +123,7 @@ const Header = ({ searchQuery, setSearchQuery }) => {
         </svg>
 
         {/* Calendar Icon (only for roles with calendar access) */}
-        {hasModuleAccess(user, 'calendar') && (
+        
           <button
             onClick={() => navigate('/calendar')}
             style={{
@@ -149,7 +141,7 @@ const Header = ({ searchQuery, setSearchQuery }) => {
           >
             <CalendarDays style={{ width: '24px', height: '24px' }} color="url(#calendarGradient)" strokeWidth={2.2} />
           </button>
-        )}
+     
 
         {/* Help Icon */}
         <button
@@ -296,38 +288,11 @@ const Header = ({ searchQuery, setSearchQuery }) => {
                   }}
                 >
                   <Shield style={{ width: '10px', height: '10px' }} />
-                  {Array.isArray(user?.roles) && user.roles.length > 0
-                    ? user.roles.join(', ')
-                    : user?.role || 'Administrator'}
+                  Demo User
                 </div>
               </div>
 
-              <div style={{ padding: '4px 0' }}>
-                <button
-                  onClick={handleLogout}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '8px 12px',
-                    background: 'none',
-                    border: 'none',
-                    borderRadius: '8px',
-                    fontSize: '13px',
-                    fontWeight: 500,
-                    color: '#ef4444',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                    transition: 'background 0.15s',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = '#fef2f2')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = 'none')}
-                >
-                  <LogOut style={{ width: '16px', height: '16px' }} />
-                  Sign Out
-                </button>
-              </div>
+              
             </div>
           )}
         </div>

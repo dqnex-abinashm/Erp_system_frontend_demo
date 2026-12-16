@@ -5,8 +5,6 @@ import {
   SlidersHorizontal, GripVertical,
 } from 'lucide-react';
 import { getManufacturingOrderList } from '../../services/manufacturingOrderListApi';
-import { useAuth } from '../../context/AuthContext';
-import { isProductionJobOnly } from '../../utils/rolePermissions';
 
 const tabs = ['Manufacturing Order', 'Job Cards'];
 
@@ -99,19 +97,11 @@ const ProductionPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const btnRef = useRef(null);
-  const { user } = useAuth();
-  const jobOnly = isProductionJobOnly(user);
-  const visibleTabs = jobOnly ? ['Job Cards'] : tabs;
+  const visibleTabs = tabs;
 
-  const [activeTab, setActiveTab] = useState(
-    jobOnly ? 'Job Cards' : (location.state?.tab || 'Manufacturing Order')
-  );
-
-  useEffect(() => {
-    if (jobOnly && activeTab !== 'Job Cards') {
-      setActiveTab('Job Cards');
-    }
-  }, [jobOnly, activeTab]);
+const [activeTab, setActiveTab] = useState(
+  location.state?.tab || 'Manufacturing Order'
+);
   const [selectedIds, setSelectedIds] = useState([]);
   const [filters, setFilters] = useState({});
   const [menuOpen, setMenuOpen] = useState(false);
